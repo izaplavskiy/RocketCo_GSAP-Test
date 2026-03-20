@@ -1,0 +1,106 @@
+@use 'normalize.css';
+@use 'mixins' as *;
+@use 'base' as *;
+
+.main,
+body {
+    position: relative;
+    min-height: 100vh;
+    background-color: lime;
+}
+
+.zoom-block {
+    position: relative;
+    min-height: 100vh; /* always fills viewport, ScrollTrigger will pin */
+    overflow: hidden;
+    background-color: skyblue;
+
+    /* Background image only for the zoom block */
+    .bg-image-full {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 0;
+    }
+
+    .section__content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 24px;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+    }
+
+    /* Orange overlay with an arch-shaped hole that reveals the background */
+    .mask-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 1;
+        transform-origin: center;
+        transform: scale(0.6); /* small window at start */
+    }
+
+    .mask-layer::before {
+        content: '';
+        width: min(320px, 55vw);
+        height: min(420px, 72vh);
+        background: transparent;
+        border-radius: 999px 999px 0 0;
+        box-shadow: 0 0 0 9999px #b24a24; /* big orange block with arch hole */
+    }
+}
+
+.lottie-section {
+    position: relative;
+    height: 100vh; /* или explicit px */
+    // min-height: 300vh; /* 3 экрана для скролла */
+    overflow: hidden;
+    background-color: #312926;
+
+    .lottie-bg {
+        position: fixed; /* фон Lottie на весь экран */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+    }
+
+    .sections {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+    }
+
+    .panel {
+        position: absolute;
+        inset: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        opacity: 0; /* изначально скрыта */
+        transition: opacity 0.4s;
+    }
+
+    .panel.active {
+        opacity: 1;
+    }
+
+    .content {
+        font-size: 3rem;
+        color: white;
+    }
+}

@@ -1,0 +1,161 @@
+@use "../mixins" as *;
+
+h1, .main-title {
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 78px;
+    font-family: inherit;
+
+    @include breakpoint(medium) {
+        font-size: 48px;
+        line-height: 52px;
+    }
+
+    @include breakpoint(extra-small) {
+        font-size: 32px;
+        line-height: 36px;
+    }
+}
+
+h2, .title {
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 48px;
+    font-family: inherit;
+
+    @include breakpoint(extra-small) {
+        font-size: 24px;
+        line-height: 28px;
+    }
+}
+
+h3, .subtitle {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 28px;
+    font-family: inherit;
+
+    @include breakpoint(extra-small) {
+        font-size: 16px;
+        line-height: 19px;
+    }
+}
+
+p, a, li, time {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+
+    span {
+        width: max-content;
+    }
+
+    @include breakpoint(extra-small) {
+        font-size: 14px;
+    }
+}
+
+.text {
+    font-size: 18px;
+    line-height: 22px;
+
+    @include breakpoint(extra-small) {
+        font-size: 18px;
+        line-height: 22px;
+    }
+}
+
+.bold {
+    font-weight: 700;
+}
+
+a, .link {
+    display: flex;
+}
+
+.text-editor {
+    p {
+        font-size: 18px;
+        line-height: 22px;
+
+        @include breakpoint(extra-small) {
+            font-size: 16px;
+            line-height: 1.2;
+        }
+    }
+
+    table {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: scroll;
+    }
+
+    a {
+        position: relative;
+        display: inline-flex;
+
+        &::before {
+            content: '';
+            position: absolute;
+            bottom: 3px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #012344;
+            opacity: 1;
+            transition: opacity .3s;
+        }
+
+        &:hover::before {
+            opacity: 0;
+        }
+    }
+
+    p.clearfix + h3 + p {
+        &::after {
+            display: block;
+            clear: both;
+            content: "";
+        }
+    }
+
+    ol, ul {
+        margin: 0;
+    }
+
+    ol {
+        margin-top: 15px;
+        padding-left: 20px;
+    }
+
+    ul {
+        margin-top: 15px;
+        list-style: disc;
+        padding-left: 25px;
+    }
+
+    li + li {
+        margin-top: 8px;
+    }
+
+    p + ul, ul + p {
+        margin-top: 8px;
+    }
+
+    p + p {
+        margin-top: 24px;
+    }
+
+    h2, h3, h4, h5, h6 {
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 1.2;
+        margin-bottom: 30px;
+    }
+
+    p + h2, ul + h2, ol + h2, p + h3, ul + h3, ol + h3 {
+        margin-top: 44px;
+        padding-top: 30px;
+        border-top: 1px solid var(--light-grey);
+    }
+}
